@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Amiri", Georgia, serif;
+  --color-shabiba-red: #b5272d;
+  --color-shabiba-crimson: #cd201f;
+  --color-shabiba-event: #f5365c;
+  --color-shabiba-yellow: #f6bc25;
+  --color-shabiba-green: #197e3f;
+  --color-shabiba-olive: #465e29;
+  --color-shabiba-blue: #2f71c1;
+  --color-shabiba-tech: #1da1f2;
+  --color-shabiba-mood: #e4405f;
+  --color-shabiba-dark: #1f2226;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f5f6f7;
+    color: #1c1917;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ticker-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ticker-animate {
+  animation: ticker-slide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  article {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
